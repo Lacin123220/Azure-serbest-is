@@ -1,10 +1,19 @@
-var builder = WebApplication.CreateBuilder(args);
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Hosting;
 
-var app = builder.Build();
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
 
-app.UseDefaultFiles();
-app.UseStaticFiles();
+        var app = builder.Build();
 
-app.MapGet("/health", () => "Application is running!");
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
 
-app.Run();
+        app.MapGet("/health", () => "Application is running!");
+
+        app.Run();
+    }
+}
