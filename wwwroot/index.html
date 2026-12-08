@@ -1,20 +1,372 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azure CI/CD</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Technology</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080b16;
+    color: white;
+}
+
+header {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,11,22,0.9);
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #8b7cff;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #c3c6d4;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #9585ff;
+}
+
+.contact {
+    padding: 12px 22px;
+    background: #7865ff;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.contact:hover {
+    background: #5945e9;
+    transform: translateY(-3px);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 140px 10% 80px;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.tag {
+    color: #a99fff;
+    background: #1b1936;
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #9383ff;
+}
+
+.hero p {
+    color: #a3a8bb;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 16px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.primary {
+    background: #7865ff;
+    color: white;
+}
+
+.secondary {
+    border: 1px solid #41445b;
+    color: white;
+}
+
+.hero-image {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #5945e9, #16132e 60%, transparent 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 150px;
+    box-shadow: 0 0 100px #5945e933;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: #999fb3;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    padding: 35px;
+    background: #111629;
+    border: 1px solid #242b43;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #7865ff;
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #999fb3;
+    line-height: 1.7;
+}
+
+.about {
+    background: #0d1222;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #a3a8bb;
+    line-height: 1.9;
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #81879b;
+    border-top: 1px solid #242b43;
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 280px;
+        height: 280px;
+        font-size: 100px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Azure CI/CD laboratoriyası</h1>
+<header>
+    <div class="logo">NEXORA.</div>
 
-    <h2>CI/CD avtomatik yenilənmə testi uğurludur!</h2>
+    <nav>
+        <a href="#home">Ana səhifə</a>
+        <a href="#services">Xidmətlər</a>
+        <a href="#about">Haqqımızda</a>
+    </nav>
 
-    <p>Bu tətbiq GitHub Actions vasitəsilə
-    Azure App Service-ə yerləşdirilib.</p>
+    <a href="#contact" class="contact">Əlaqə</a>
+</header>
 
-    <p>Versiya: 1.0</p>
+<div class="hero" id="home">
+
+    <div class="hero-text">
+        <div class="tag">✦ Gələcəyin texnologiyası</div>
+
+        <h1>
+            Digital dünyada
+            <span>sərhədləri aş.</span>
+        </h1>
+
+        <p>
+            Biz müasir texnologiyalar, innovativ
+            həllər və kreativ yanaşma ilə
+            bizneslərin rəqəmsal gələcəyini qururuq.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#services" class="btn primary">
+                Kəşf et →
+            </a>
+
+            <a href="#about" class="btn secondary">
+                Daha ətraflı
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        ⚡
+    </div>
+
+</div>
+
+<section id="services">
+
+    <div class="section-title">
+        <h2>Xidmətlərimiz</h2>
+        <p>İdeyaları real layihələrə çeviririk.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Web Development</h3>
+            <p>
+                Müasir, sürətli və responsive
+                veb-saytların hazırlanması.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>UI / UX Design</h3>
+            <p>
+                İstifadəçilər üçün rahat və
+                estetik interfeyslərin dizaynı.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Digital Solutions</h3>
+            <p>
+                Bizneslər üçün innovativ
+                rəqəmsal həllərin yaradılması.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>Haqqımızda</h2>
+    </div>
+
+    <p>
+        NEXORA texnologiya və innovasiyanı
+        birləşdirərək rəqəmsal dünyada yeni
+        imkanlar yaradır. Məqsədimiz sadəcə
+        veb-sayt yaratmaq deyil, istifadəçilərə
+        fərqli və keyfiyyətli təcrübə təqdim etməkdir.
+    </p>
+
+</section>
+
+<section id="contact">
+
+    <div class="section-title">
+        <h2>Bizimlə əlaqə</h2>
+        <p>Yeni layihənizi birlikdə həyata keçirək.</p>
+        <br>
+        <a href="mailto:info@nexora.az" class="btn primary">
+            Bizə yazın →
+        </a>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 NEXORA. Bütün hüquqlar qorunur.
+</footer>
 
 </body>
 </html>
